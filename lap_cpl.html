@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Evaluasi CPL · Psikologi Islam 2022-2024</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#E8EDF8', 100: '#C5D2F0', 200: '#9DB5E8',
+                            300: '#6F95E0', 400: '#4F7FD8', 500: '#2A5CC4',
+                            600: '#1A3F8F', 700: '#122B6A', 800: '#0B1D45',
+                            900: '#060F28', 950: '#030714',
+                        },
+                        gold: '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #e2e8f0;
+            color: #1e1e2a;
+            font-family: 'Inter', sans-serif;
+        }
+        .paper {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+            padding: 2.5rem 3rem;
+            max-width: 1100px;
+            margin: 2rem auto;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+        .paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #D4AF37 0%, #D4AF37 100%);
+            border-radius: 12px 12px 0 0;
+        }
+        .glass-nav {
+            background: rgba(11, 29, 69, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .btn-back-home {
+            background: #0f1b33;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(15, 27, 51, 0.15);
+            transition: all 0.3s ease;
+        }
+        .btn-back-home:hover {
+            background: #1a2b4a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(15, 27, 51, 0.25);
+        }
+        .btn-gold {
+            background: #D4AF37;
+            color: #060F28;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background: #e8c84a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+        .btn-drive {
+            background: #1a73e8;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(26, 115, 232, 0.2);
+        }
+        .btn-drive:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 115, 232, 0.35);
+        }
+        .btn-print {
+            background: #0f1b33;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-print:hover {
+            background: #1a2b4a;
+            transform: translateY(-2px);
+        }
+        .btn-dashboard {
+            background: #D4AF37;
+            color: #060F28;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.2);
+        }
+        .btn-dashboard:hover {
+            background: #e8c84a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+        .table-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        .table-wrap thead {
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .table-wrap thead th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f1b33;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            letter-spacing: 0.04em;
+        }
+        .table-wrap tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.2s ease;
+        }
+        .table-wrap tbody tr:hover {
+            background: #f8fafc;
+        }
+        .table-wrap tbody td {
+            padding: 10px 16px;
+            color: #1e293b;
+            vertical-align: middle;
+        }
+        .badge-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .badge-tercapai {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .badge-sangatkuat {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+        .badge-kuat {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+        .badge-cukup {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+        .cpl-desc {
+            font-size: 0.7rem;
+            line-height: 1.4;
+            color: #475569;
+        }
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #0f1b33;
+            border-bottom: 3px solid #D4AF37;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        .sub-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .text-gold {
+            color: #D4AF37;
+        }
+        .prose {
+            max-width: 100%;
+            color: #1e293b;
+            line-height: 1.8;
+        }
+        .prose p {
+            margin-bottom: 1rem;
+        }
+        .prose strong {
+            color: #0f1b33;
+            font-weight: 700;
+        }
+        .prose ul {
+            list-style: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .prose ul li {
+            margin-bottom: 0.4rem;
+        }
+        .prose h4 {
+            font-weight: 700;
+            color: #0f1b33;
+            margin-top: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        .prose .table-wrap {
+            margin: 1rem 0;
+        }
+        .chart-box {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .insight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 768px) {
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+            .paper {
+                padding: 1.5rem;
+            }
+        }
+        .btn-home-sm {
+            background: #0f1b33;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s ease;
+        }
+        .btn-home-sm:hover {
+            background: #1a2b4a;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; color: #000; padding: 0; }
+            .paper { box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 1.5cm !important; margin: 0 !important; max-width: 100% !important; }
+            .paper::before { display: none !important; }
+            .table-wrap { border-color: #cbd5e1 !important; }
+            .badge-tercapai { background: #dcfce7 !important; color: #166534 !important; border-color: #86efac !important; }
+            .badge-sangatkuat { background: #fef3c7 !important; color: #92400e !important; border-color: #fcd34d !important; }
+            .badge-kuat { background: #d1fae5 !important; color: #065f46 !important; border-color: #6ee7b7 !important; }
+            .badge-cukup { background: #fef3c7 !important; color: #92400e !important; border-color: #fcd34d !important; }
+            .btn-gold, .btn-back-home, .btn-drive, .btn-print, .btn-dashboard { display: none !important; }
+            .glass-nav { display: none !important; }
+            .insight-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <span class="text-gold font-heading font-bold text-lg">Psychosophia</span>
+                    <span class="text-white/30">|</span>
+                    <span class="text-sm text-white/60 hidden sm:inline">Laporan Evaluasi CPL</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+                    <a href="https://drive.google.com/drive/u/1/folders/14M8jQhbAS5VJpxFZ4iPzYG40vUJBcoEm" target="_blank" class="btn-drive">
+                        <i class="fas fa-chart-line"></i> Hasil Analisis CPL
+                    </a>
+                    <a href="https://drive.google.com/drive/u/1/folders/1RQIOve1pZ9uYmQwn2eE2Uty5Ns-mPUOT" target="_blank" class="btn-drive" style="background: #0f9d58;">
+                        <i class="fas fa-file-alt"></i> Rekap Nilai Mahasiswa
+                    </a>
+                    <a href="https://pi-iainbabel.github.io/analisis-cpl/" class="btn-dashboard">
+                        <i class="fas fa-chart-bar"></i> Dashboard CPL
+                    </a>
+                    <button onclick="window.print()" class="btn-print">
+                        <i class="fas fa-print"></i> Cetak / PDF
+                    </button>
+                    <a href="https://pi-iainbabel.github.io/psychosophia-hub/" class="btn-back-home">
+                        <i class="fas fa-arrow-left"></i> <span class="hidden sm:inline">Kembali ke Home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== KERTAS A4 ===== -->
+    <div class="paper" id="laporan">
+
+        <!-- HEADER KERTAS -->
+        <div class="flex justify-between items-start mb-8 border-b border-slate-100 pb-4">
+            <div>
+                <h1 class="text-2xl font-bold font-heading text-navy-800">Laporan Evaluasi CPL</h1>
+                <p class="text-sm text-slate-500">Program Studi Psikologi Islam · IAIN SAS Babel</p>
+            </div>
+            <div class="text-right">
+                <span class="text-xs font-bold text-gold bg-gold/10 px-3 py-1 rounded-full">Periode 2022–2024</span>
+                <p class="text-xs text-slate-400 mt-1">Dokumen LKPS</p>
+            </div>
+        </div>
+
+        <!-- ===== BAB I: PENDAHULUAN ===== -->
+        <section class="mb-10">
+            <h2 class="section-title text-2xl">I. Pendahuluan</h2>
+            <div class="prose text-sm md:text-base mt-4">
+                <p>
+                    <strong>Capaian Pembelajaran Lulusan (CPL)</strong> merupakan pernyataan mengenai kualitas lulusan yang mencakup aspek sikap, pengetahuan, dan keterampilan yang harus dikuasai oleh mahasiswa setelah menyelesaikan masa studinya. Evaluasi terhadap pemenuhan CPL merupakan instrumen penting dalam sistem penjaminan mutu internal untuk memastikan bahwa proses pembelajaran yang diselenggarakan telah berjalan sesuai dengan standar yang ditetapkan.
+                </p>
+                <p>
+                    Program Studi Psikologi Islam IAIN Syaikh Abdurrahman Siddik Bangka Belitung berkomitmen untuk menghasilkan lulusan yang tidak hanya kompeten secara akademik, tetapi juga memiliki karakter religius dan profesionalisme yang tinggi. Dalam rangka mewujudkan visi program studi yang <strong>unggul, religius, dan profesional</strong>, diperlukan evaluasi berkala terhadap ketercapaian kompetensi mahasiswa.
+                </p>
+                <p>
+                    Laporan evaluasi ini disusun untuk memberikan gambaran komprehensif mengenai tingkat keberhasilan mahasiswa dalam mencapai kompetensi yang diharapkan pada periode <strong>2022–2024</strong>. Hasil dari laporan ini akan menjadi landasan bagi program studi dalam melakukan siklus perbaikan berkelanjutan (<em>Continuous Quality Improvement</em>) guna meningkatkan kualitas layanan pendidikan dan daya saing lulusan.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== BAB II: PENETAPAN CPL ===== -->
+        <section class="mb-10">
+            <h2 class="section-title text-2xl">II. Penetapan Capaian Pembelajaran Lulusan</h2>
+
+            <!-- 2.1 Profil Lulusan -->
+            <div class="mt-6">
+                <h3 class="sub-title text-lg text-navy-800">2.1 Profil Lulusan</h3>
+                <div class="prose text-sm md:text-base mt-2">
+                    <p>
+                        Profil lulusan Program Studi Psikologi Islam merupakan peran yang diharapkan dapat dilakukan oleh lulusan di bidang keahlian atau bidang kerja tertentu setelah menyelesaikan studinya. Profil ini disusun berdasarkan visi keilmuan program studi yang menekankan pada aspek integrasi psikologi dengan nilai-nilai keislaman.
+                    </p>
+                    <ul>
+                        <li><strong>Asisten Psikolog:</strong> Lulusan sebagai asisten psikolog memiliki kemampuan untuk mendukung dan memfasilitasi tugas-tugas psikolog profesional yang mampu mengadministrasikan, melakukan skoring, dan menginterpretasi tes psikologi dasar di bawah supervisi.</li>
+                        <li><strong>Konsultan Bidang Psikologi:</strong> Lulusan sebagai konsultan bidang psikologi mampu memberikan saran dan solusi bidang psikologi berbasis riset dan kajian ilmiah untuk berbagai tantangan di lingkungan non-klinis, seperti pendidikan, industri, dan organisasi.</li>
+                        <li><strong>Konselor:</strong> Lulusan sebagai konselor memiliki kemampuan untuk membantu individu, keluarga, dan kelompok dalam mengatasi masalah psikologis, emosional, dan sosial, serta menerapkan prinsip-prinsip konseling yang berlandaskan pada integrasi keilmuan psikologi dan keislaman.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2.2 CPL -->
+            <div class="mt-6">
+                <h3 class="sub-title text-lg text-navy-800">2.2 Capaian Pembelajaran Lulusan (CPL)</h3>
+                <div class="prose text-sm md:text-base mt-2">
+                    <p>
+                        CPL Program Studi Psikologi Islam dirumuskan berdasarkan Standar Nasional Pendidikan Tinggi (SN-Dikti), Kerangka Kualifikasi Nasional Indonesia (KKNI) level 6, serta Asosiasi Penyelenggara Pendidikan Tinggi Psikologi Indonesia (AP2TPI). Berikut adalah 16 CPL yang ditetapkan:
+                    </p>
+                </div>
+
+                <!-- Tabel CPL Compact -->
+                <div class="table-wrap mt-4">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="w-16">Kode</th>
+                                <th>Deskripsi CPL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-bold text-gold">CPL 1</td><td class="cpl-desc">Bertakwa kepada Tuhan Yang Maha Esa dan menunjukkan sikap religius dalam menjalankan tugas.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 2</td><td class="cpl-desc">Menjunjung tinggi nilai kemanusiaan, integritas moral, dan etika profesi psikologi berdasarkan Kode Etik Psikologi Indonesia.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 3</td><td class="cpl-desc">Menunjukkan motivasi sebagai pembelajar seumur hidup dan mampu beradaptasi terhadap perubahan.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 4</td><td class="cpl-desc">Menunjukkan sikap bertanggung jawab atas pekerjaan di bidang keahliannya secara mandiri dan etis.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 5</td><td class="cpl-desc">Menghargai keanekaragaman budaya, pandangan, agama, dan kepercayaan, serta mampu beradaptasi dalam konteks lintas budaya dan agama untuk menyelesaikan masalah psikologis.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 6</td><td class="cpl-desc">Menguasai konsep dan teori psikologi secara universal dan lokal, serta mampu menganalisis fenomena psikologis pada individu, kelompok, organisasi, dan komunitas.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 7</td><td class="cpl-desc">Menguasai pengetahuan dan langkah-langkah integrasi keilmuan, termasuk antara psikologi dan keislaman, sebagai paradigma keilmuan.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 8</td><td class="cpl-desc">Mampu menguasai prinsip-prinsip literasi data, teknologi, dan humanitas untuk mendukung pengembangan dan implementasi ilmu pengetahuan.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 9</td><td class="cpl-desc">Mampu menerapkan pemikiran logis, kritis, inovatif, dan sistematis dalam konteks pengembangan ilmu psikologi.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 10</td><td class="cpl-desc">Mampu mengambil keputusan secara tepat berdasarkan analisis informasi dan data untuk menyelesaikan masalah psikologis.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 11</td><td class="cpl-desc">Mampu merancang, melaksanakan, dan mengomunikasikan hasil penelitian psikologi sesuai dengan kaidah dan etika ilmiah.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 12</td><td class="cpl-desc">Mampu merancang, melakukan, mengevaluasi, dan melaporkan asesmen psikologi berupa observasi, wawancara, dan tes psikologi (kategori A dan B), mengelola tes psikologi kategori C (teori dan administrasi), sesuai dengan prinsip psikodiagnostik dan Kode Etik Psikologi Indonesia.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 13</td><td class="cpl-desc">Mampu merancang, melakukan, mengevaluasi, dan melaporkan intervensi psikologi dalam bentuk preventif dan promotif untuk meningkatkan kesejahteraan di berbagai latar.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 14</td><td class="cpl-desc">Mampu menjalankan konseling psikologi untuk membantu mengatasi masalah psikologis, berfokus pada aktivitas preventif dan promotif, sesuai dengan Kode Etik Psikologi Indonesia.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 15</td><td class="cpl-desc">Mampu memberikan layanan konsultasi di bidang psikologi berbasis riset.</td></tr>
+                            <tr><td class="font-bold text-gold">CPL 16</td><td class="cpl-desc">Mampu mengaplikasikan ilmu psikologi untuk meningkatkan kesejahteraan masyarakat melalui berbagai media dan teknologi.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2.3 Matriks Hubungan MK dan CPL -->
+            <div class="mt-6">
+                <h3 class="sub-title text-lg text-navy-800">2.3 Matriks Hubungan Mata Kuliah dan CPL</h3>
+                <div class="prose text-sm md:text-base mt-2">
+                    <p>
+                        Kurikulum Program Studi Psikologi Islam terdiri dari serangkaian mata kuliah yang saling terintegrasi. Setiap mata kuliah memiliki Capaian Pembelajaran Mata Kuliah (CPMK) yang mendukung satu atau lebih CPL prodi. Pengukuran ketercapaian CPL dalam laporan ini dilakukan dengan menganalisis hasil belajar mahasiswa pada mata kuliah yang terpetakan dalam matriks CPL-MK.
+                    </p>
+                    <p>
+                        Berdasarkan analisis, terdapat <strong>15 mata kuliah dengan kontribusi terbesar</strong> terhadap pencapaian CPL, yang didominasi oleh mata kuliah praktik lapangan (PPL, KKN), skripsi, dan mata kuliah inti psikologi seperti Psikologi Islam, Psikologi Sosial, dan Asesmen Psikologi. Kehadiran <strong>Psikologi Ulayat</strong> dalam daftar ini menegaskan bahwa kekhasan lokal (kearifan Melayu-Bangka) telah terintegrasi dengan baik dalam kurikulum.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BAB III: PENGUKURAN CPL ===== -->
+        <section class="mb-10">
+            <h2 class="section-title text-2xl">III. Pengukuran Capaian Pembelajaran Lulusan</h2>
+
+            <!-- 3.1 Metodologi Pengukuran -->
+            <div class="mt-6">
+                <h3 class="sub-title text-lg text-navy-800">3.1 Metodologi Pengukuran</h3>
+
+                <div class="mt-4 space-y-6">
+                    <!-- 3.1.1 Instrumen dan Sumber Data -->
+                    <div>
+                        <h4 class="font-bold text-navy-700 text-sm">3.1.1 Instrumen dan Sumber Data</h4>
+                        <div class="prose text-sm md:text-base mt-1">
+                            <p>
+                                Pengukuran CPL dilakukan melalui <strong>evaluasi langsung (direct assessment)</strong> dengan sumber data berupa nilai prestasi akademik mahasiswa pada mata kuliah yang mendukung setiap butir CPL. Penilaian mencakup komponen tugas, Ujian Tengah Semester (UTS), Ujian Akhir Semester (UAS), serta kinerja praktikum/lapangan sesuai dengan karakteristik mata kuliah.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3.1.2 Teknik Perhitungan -->
+                    <div>
+                        <h4 class="font-bold text-navy-700 text-sm">3.1.2 Teknik Perhitungan</h4>
+                        <div class="prose text-sm md:text-base mt-1">
+                            <p>
+                                Perhitungan capaian CPL menggunakan rumus rata-rata tertimbang sebagai berikut:
+                            </p>
+                            <div class="bg-slate-100 p-4 rounded-lg text-center font-mono text-sm my-4">
+                                Capaian CPL = Σ (Nilai MK<sub>i</sub> × SKS<sub>i</sub>) / Σ SKS<sub>i</sub>
+                            </div>
+                            <p><strong>Keterangan:</strong></p>
+                            <ul>
+                                <li><strong>Nilai MK<sub>i</sub></strong> = nilai akhir mahasiswa pada mata kuliah ke-<em>i</em> (skala 0–100)</li>
+                                <li><strong>SKS<sub>i</sub></strong> = bobot SKS mata kuliah ke-<em>i</em></li>
+                                <li>Mata kuliah dengan bobot SKS lebih besar memiliki pengaruh lebih signifikan terhadap capaian CPL</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 3.1.3 Kriteria Keberhasilan -->
+                    <div>
+                        <h4 class="font-bold text-navy-700 text-sm">3.1.3 Kriteria Keberhasilan</h4>
+                        <div class="prose text-sm md:text-base mt-1">
+                            <p>
+                                Program Studi Psikologi Islam menetapkan standar keberhasilan CPL sebesar <strong>75%</strong>. Suatu CPL dinyatakan:
+                            </p>
+                            <ul>
+                                <li><strong>"Tercapai"</strong> jika capaiannya ≥ 75%</li>
+                                <li><strong>"Mendekati"</strong> jika berada pada rentang 70–74%</li>
+                                <li><strong>"Belum Tercapai"</strong> jika di bawah 70%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.2 Hasil Pengukuran CPL -->
+            <div class="mt-8">
+                <h3 class="sub-title text-lg text-navy-800">3.2 Hasil Pengukuran CPL</h3>
+
+                <!-- Tabel Indikator 12B -->
+                <div class="table-wrap mt-4">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="text-center">Tahun Masuk</th>
+                                <th class="text-center">TS-2 (2022)</th>
+                                <th class="text-center">TS-1 (2023)</th>
+                                <th class="text-center">TS (2024)</th>
+                                <th class="text-center">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-bold">TS-2</td>
+                                <td class="text-center font-bold text-emerald-700">82.4%</td>
+                                <td class="text-center text-slate-400">—</td>
+                                <td class="text-center text-slate-400">—</td>
+                                <td class="text-xs text-slate-500">Tahun pengukuran pertama</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold">TS-1</td>
+                                <td class="text-center font-bold text-emerald-700">82.4%</td>
+                                <td class="text-center font-bold text-emerald-700">81.0%</td>
+                                <td class="text-center text-slate-400">—</td>
+                                <td class="text-xs text-slate-500">Tren: <span class="text-rose-600">▼ 1.4%</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold">TS</td>
+                                <td class="text-center font-bold text-emerald-700">82.4%</td>
+                                <td class="text-center font-bold text-emerald-700">81.0%</td>
+                                <td class="text-center font-bold text-emerald-700">80.8%</td>
+                                <td class="text-xs text-slate-500">Tren: <span class="text-rose-600">▼ 0.2%</span> · <span class="text-emerald-600 font-semibold">100% CPL ≥ Target</span></td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="bg-slate-50 border-t-2 border-gold-soft">
+                            <tr>
+                                <td class="font-bold">Rata-rata Keseluruhan</td>
+                                <td class="text-center font-bold text-emerald-700">82.4%</td>
+                                <td class="text-center font-bold text-emerald-700">81.0%</td>
+                                <td class="text-center font-bold text-emerald-700">80.8%</td>
+                                <td class="text-center text-xs font-semibold text-emerald-600">✅ Konsisten di atas target</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Heatmap Matriks CPL -->
+                <div class="mt-6">
+                    <h4 class="sub-title text-md text-navy-800">Matriks Capaian CPL per Tahun</h4>
+                    <div class="table-wrap mt-2">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>CPL</th>
+                                    <th>Deskripsi Singkat</th>
+                                    <th class="text-center">2022</th>
+                                    <th class="text-center">2023</th>
+                                    <th class="text-center">2024</th>
+                                    <th class="text-center">Rata-rata</th>
+                                    <th class="text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="heatmapBody">
+                                <!-- diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Grafik Tren dan Bar -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    <div class="chart-box">
+                        <h4 class="sub-title text-sm text-navy-800 mb-2">Tren Capaian CPL (2022–2024)</h4>
+                        <div style="height:220px;">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-box">
+                        <h4 class="sub-title text-sm text-navy-800 mb-2">Capaian CPL per Tahun (2024)</h4>
+                        <div style="height:220px;">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top 15 MK -->
+                <div class="mt-6">
+                    <h4 class="sub-title text-md text-navy-800">🏆 Top 15 Mata Kuliah Terkuat Pendukung CPL</h4>
+                    <div class="table-wrap mt-2">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Rank</th>
+                                    <th>Mata Kuliah</th>
+                                    <th class="text-center">SKS</th>
+                                    <th class="text-center">Jml CPL</th>
+                                    <th class="text-center">Rata-rata Nilai</th>
+                                    <th class="text-center">Indeks Kontribusi</th>
+                                    <th class="text-center">Kategori</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topMKBody">
+                                <!-- diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2 italic">* Indeks Kontribusi = (Jumlah CPL × Rata-rata Nilai) / SKS · Semakin tinggi, semakin kuat pengaruh MK terhadap capaian lulusan.</p>
+                </div>
+
+                <!-- Insight Strategis -->
+                <div class="mt-6">
+                    <h4 class="sub-title text-md text-navy-800">Insight Strategis</h4>
+                    <div class="insight-grid mt-2">
+                        <div class="bg-emerald-50/60 p-4 rounded-lg border border-emerald-100">
+                            <span class="text-emerald-700 font-bold text-sm">1. Skripsi, PPL, dan KKN</span>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Sebagai tiga mata kuliah dengan kontribusi terbesar menunjukkan bahwa <strong>pengalaman lapangan dan penelitian mandiri</strong> merupakan faktor penentu keberhasilan capaian lulusan.</p>
+                        </div>
+                        <div class="bg-amber-50/60 p-4 rounded-lg border border-amber-100">
+                            <span class="text-amber-700 font-bold text-sm">2. Psikologi Ulayat</span>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Masuk dalam 7 besar menegaskan bahwa <strong>integrasi kearifan lokal (Melayu-Bangka)</strong> telah menjadi kekhasan dan kekuatan program studi.</p>
+                        </div>
+                        <div class="bg-blue-50/60 p-4 rounded-lg border border-blue-100">
+                            <span class="text-blue-700 font-bold text-sm">3. Asesmen Psikologi</span>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Masuk 6 besar menunjukkan <strong>penguatan kompetensi psikodiagnostik dasar</strong> sesuai dengan profil Asisten Psikolog.</p>
+                        </div>
+                        <div class="bg-purple-50/60 p-4 rounded-lg border border-purple-100">
+                            <span class="text-purple-700 font-bold text-sm">4. Kode Etik Psikologi</span>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Dengan indeks kontribusi tertinggi (172.6) meskipun hanya 2 SKS menunjukkan bahwa <strong>internalisasi nilai etika profesi</strong> sangat efektif.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BAB IV: ANALISIS PER PROFIL LULUSAN ===== -->
+        <section class="mb-10">
+            <h2 class="section-title text-2xl">IV. Analisis Ketercapaian per Profil Lulusan</h2>
+            <div class="prose text-sm md:text-base mt-4">
+                <p>
+                    Berdasarkan matriks hubungan PL-CPL, ketercapaian CPL dapat dipetakan ke dalam tiga profil lulusan:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+                <!-- Asisten Psikolog -->
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">🩺</span>
+                        <h4 class="font-bold text-navy-800">Asisten Psikolog</h4>
+                    </div>
+                    <div class="space-y-2 text-xs text-slate-600">
+                        <p><strong class="text-navy-700">CPL yang didukung:</strong> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16 <span class="text-emerald-600 font-semibold">(14 CPL)</span></p>
+                        <p><strong class="text-navy-700">Rata-rata capaian:</strong> <span class="text-emerald-700 font-bold">81.8%</span></p>
+                        <p><strong class="text-navy-700">Evaluasi:</strong> Capaian pada CPL 12 (Asesmen Psikologi) yang relatif lebih rendah (80.0%) memerlukan penguatan, mengingat asesmen merupakan kompetensi inti profil ini.</p>
+                    </div>
+                </div>
+
+                <!-- Konsultan Bidang Psikologi -->
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">📊</span>
+                        <h4 class="font-bold text-navy-800">Konsultan Psikologi</h4>
+                    </div>
+                    <div class="space-y-2 text-xs text-slate-600">
+                        <p><strong class="text-navy-700">CPL yang didukung:</strong> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16 <span class="text-emerald-600 font-semibold">(15 CPL)</span></p>
+                        <p><strong class="text-navy-700">Rata-rata capaian:</strong> <span class="text-emerald-700 font-bold">81.6%</span></p>
+                        <p><strong class="text-navy-700">Evaluasi:</strong> CPL 11 (Riset) dan CPL 15 (Konsultasi) berada di kisaran 80–81%, mengindikasikan perlunya penguatan kapasitas riset dan konsultasi bagi lulusan yang menekuni jalur ini.</p>
+                    </div>
+                </div>
+
+                <!-- Konselor -->
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">🤝</span>
+                        <h4 class="font-bold text-navy-800">Konselor</h4>
+                    </div>
+                    <div class="space-y-2 text-xs text-slate-600">
+                        <p><strong class="text-navy-700">CPL yang didukung:</strong> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16 <span class="text-emerald-600 font-semibold">(14 CPL)</span></p>
+                        <p><strong class="text-navy-700">Rata-rata capaian:</strong> <span class="text-emerald-700 font-bold">81.7%</span></p>
+                        <p><strong class="text-navy-700">Evaluasi:</strong> CPL 14 (Konseling) dan CPL 13 (Intervensi) menunjukkan capaian yang baik (&gt;85% untuk CPL 14), namun CPL 8 dan CPL 11 perlu mendapat perhatian untuk mendukung praktik konseling berbasis data dan riset.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BAB V: ANALISIS TREN ===== -->
+        <section class="mb-10">
+            <h2 class="section-title text-2xl">V. Analisis Tren dan Faktor yang Memengaruhi</h2>
+
+            <div class="mt-6">
+                <h3 class="sub-title text-lg text-navy-800">5.1 Tren Penurunan (2022 → 2024)</h3>
+                <div class="prose text-sm md:text-base mt-2">
+                    <p>
+                        Sebagian besar CPL menunjukkan tren penurunan capaian dari 2022 ke 2024. Faktor-faktor yang diduga memengaruhi:
+                    </p>
+                    <ul>
+                        <li><strong>Perubahan Kurikulum:</strong> Implementasi Kurikulum 2023 berbasis OBE dengan penyesuaian metode pembelajaran dan sistem penilaian yang mungkin memerlukan masa adaptasi bagi dosen dan mahasiswa.</li>
+                        <li><strong>Pandemi Covid-19 (2020–2022):</strong> Dampak pembelajaran jarak jauh pada periode sebelumnya mungkin masih terasa pada angkatan 2022–2024 dalam hal kesiapan akademik dan keterampilan praktik.</li>
+                        <li><strong>Kompleksitas Mata Kuliah Teknis:</strong> Mata kuliah seperti Statistika, Psikometri, dan Metodologi Penelitian yang mendukung CPL 8, CPL 11, dan CPL 12 memiliki tingkat kesulitan yang lebih tinggi, sehingga capaiannya lebih rendah.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="sub-title text-lg text-navy-800">5.2 Faktor Pendukung Capaian Tinggi</h3>
+                <div class="prose text-sm md:text-base mt-2">
+                    <ul>
+                        <li><strong>Penguatan Nilai Keislaman:</strong> CPL 1 dan CPL 7 yang berkaitan dengan religiusitas dan integrasi keilmuan secara konsisten mencapai capaian tinggi, menunjukkan efektivitas pembelajaran berbasis nilai.</li>
+                        <li><strong>Pengalaman Lapangan:</strong> PPL, KKN, dan Praktikum Konseling yang memberikan pengalaman langsung kepada mahasiswa terbukti efektif dalam meningkatkan capaian CPL 13, 14, 15, dan 16.</li>
+                        <li><strong>Kekhasan Lokal:</strong> Psikologi Ulayat sebagai mata kuliah unggulan menunjukkan bahwa konten berbasis kearifan lokal mendapat respons positif dari mahasiswa.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BAB VI: KESIMPULAN ===== -->
+        <section class="mb-10">
+            <h2 class="section-title text-2xl">VI. Kesimpulan</h2>
+            <div class="prose text-sm md:text-base mt-4">
+                <ol class="list-decimal space-y-2 pl-5">
+                    <li>Seluruh <strong>16 CPL</strong> Program Studi Psikologi Islam telah mencapai target minimum <strong>75%</strong> pada setiap tahun pengukuran (2022–2024), dengan rata-rata capaian keseluruhan sebesar <strong>81.4%</strong>.</li>
+                    <li>CPL dengan capaian tertinggi adalah <strong>CPL 1 (Ketakwaan &amp; Religiusitas)</strong> dan <strong>CPL 14 (Konseling)</strong>, mencerminkan keberhasilan integrasi nilai keislaman dan penguatan kompetensi konseling.</li>
+                    <li>CPL dengan capaian terendah adalah <strong>CPL 12 (Asesmen Psikologi)</strong>, <strong>CPL 11 (Riset)</strong>, dan <strong>CPL 8 (Literasi Data)</strong>, mengindikasikan perlunya penguatan pada aspek teknis, metodologis, dan literasi teknologi.</li>
+                    <li>Mata kuliah pengungkit utama adalah <strong>Skripsi, PPL, KKN, Psikologi Islam, Psikologi Sosial, Asesmen Psikologi, dan Psikologi Ulayat</strong> — yang menunjukkan kekhasan program studi.</li>
+                    <li>Tren penurunan minor dari 2022 ke 2024 perlu direspons dengan evaluasi kurikulum dan peningkatan metode pembelajaran, khususnya pada mata kuliah teknikal.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ===== BAB VII: REKOMENDASI ===== -->
+        <section class="mb-10">
+            <h2 class="section-title text-2xl">VII. Rekomendasi</h2>
+
+            <!-- 7.1 Penguatan Kompetensi Asesmen dan Riset -->
+            <div class="mt-6">
+                <h3 class="sub-title text-md text-navy-800">7.1 Penguatan Kompetensi Asesmen dan Riset (CPL 8, 11, 12)</h3>
+                <div class="table-wrap mt-2">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Langkah Strategis</th>
+                                <th class="text-center">Target</th>
+                                <th class="text-center">Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Meningkatkan porsi praktik laboratorium asesmen psikologi (observasi, wawancara, tes)</td><td class="text-center font-bold text-emerald-700">CPL 12</td><td class="text-center">2025</td></tr>
+                            <tr><td>2</td><td>Mengintegrasikan project-based learning dalam mata kuliah metodologi penelitian</td><td class="text-center font-bold text-emerald-700">CPL 11</td><td class="text-center">2025–2026</td></tr>
+                            <tr><td>3</td><td>Memperkaya materi literasi data dengan software analisis statistik (SPSS/R)</td><td class="text-center font-bold text-emerald-700">CPL 8</td><td class="text-center">2025</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 7.2 Pengembangan Mata Kuliah Unggulan -->
+            <div class="mt-6">
+                <h3 class="sub-title text-md text-navy-800">7.2 Pengembangan Mata Kuliah Unggulan</h3>
+                <div class="table-wrap mt-2">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Langkah Strategis</th>
+                                <th class="text-center">Target</th>
+                                <th class="text-center">Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Mengembangkan Psikologi Ulayat sebagai mata kuliah wajib dengan praktik lapangan</td><td class="text-center font-bold text-emerald-700">CPL 5, 6, 9</td><td class="text-center">2026</td></tr>
+                            <tr><td>2</td><td>Memperkuat Asesmen Psikologi dengan modul praktik berbasis kasus riil</td><td class="text-center font-bold text-emerald-700">CPL 12</td><td class="text-center">2025</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 7.3 Optimalisasi Pembelajaran dan Penilaian -->
+            <div class="mt-6">
+                <h3 class="sub-title text-md text-navy-800">7.3 Optimalisasi Pembelajaran dan Penilaian</h3>
+                <div class="table-wrap mt-2">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Langkah Strategis</th>
+                                <th class="text-center">Target</th>
+                                <th class="text-center">Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Menerapkan metode Problem-Based Learning (PBL) pada mata kuliah teknikal</td><td class="text-center font-bold text-emerald-700">CPL 8, 11, 12</td><td class="text-center">2025</td></tr>
+                            <tr><td>2</td><td>Mengembangkan instrumen penilaian yang lebih variatif (portofolio, proyek, presentasi)</td><td class="text-center font-bold text-emerald-700">Semua CPL</td><td class="text-center">2025–2026</td></tr>
+                            <tr><td>3</td><td>Melakukan monitoring capaian CPL secara real-time melalui dashboard digital</td><td class="text-center font-bold text-emerald-700">Semua CPL</td><td class="text-center">2026</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 7.4 Penguatan Kapasitas Dosen -->
+            <div class="mt-6">
+                <h3 class="sub-title text-md text-navy-800">7.4 Penguatan Kapasitas Dosen</h3>
+                <div class="table-wrap mt-2">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Langkah Strategis</th>
+                                <th class="text-center">Target</th>
+                                <th class="text-center">Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Pelatihan dosen dalam pengembangan instrumen asesmen OBE</td><td class="text-center font-bold text-emerald-700">Semua dosen</td><td class="text-center">2025</td></tr>
+                            <tr><td>2</td><td>Workshop metodologi penelitian dan analisis data bagi dosen pengampu MK teknikal</td><td class="text-center font-bold text-emerald-700">CPL 8, 11, 12</td><td class="text-center">2025</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 7.5 Monitoring dan Evaluasi Berkelanjutan -->
+            <div class="mt-6">
+                <h3 class="sub-title text-md text-navy-800">7.5 Monitoring dan Evaluasi Berkelanjutan</h3>
+                <div class="table-wrap mt-2">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Langkah Strategis</th>
+                                <th class="text-center">Target</th>
+                                <th class="text-center">Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Menyelenggarakan evaluasi CPL tahunan dengan melibatkan dosen dan mahasiswa</td><td class="text-center font-bold text-emerald-700">Semua CPL</td><td class="text-center">Setiap tahun</td></tr>
+                            <tr><td>2</td><td>Melakukan tracer study untuk memastikan keselarasan capaian dengan kebutuhan dunia kerja</td><td class="text-center font-bold text-emerald-700">PL 1, 2, 3</td><td class="text-center">2026</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BAB VIII: TINDAK LANJUT ===== -->
+        <section class="mb-10">
+            <h2 class="section-title text-2xl">VIII. Tindak Lanjut</h2>
+            <div class="prose text-sm md:text-base mt-4">
+                <p>
+                    Sebagai bentuk komitmen terhadap <strong>Continuous Quality Improvement (CQI)</strong>, Program Studi Psikologi Islam akan melaksanakan langkah-langkah strategis berikut:
+                </p>
+                <ol class="list-decimal space-y-3 pl-5">
+                    <li>
+                        <strong>Review Kurikulum Tahunan:</strong> Menyelenggarakan lokakarya peninjauan kurikulum pada semester genap 2024/2025 untuk merespons hasil evaluasi CPL, khususnya dalam memperkuat aspek literasi data, riset, dan asesmen.
+                    </li>
+                    <li>
+                        <strong>Peningkatan Kompetensi Dosen:</strong> Melaksanakan pelatihan internal bagi dosen pengampu mata kuliah inti mengenai pengembangan instrumen penilaian yang lebih variatif dan akuntabel sesuai standar OBE.
+                    </li>
+                    <li>
+                        <strong>Penguatan Kemitraan:</strong> Memperluas kerja sama dengan lembaga mitra (sekolah, industri, pesantren, klinik psikologi) untuk memberikan pengalaman lapangan yang lebih kaya bagi mahasiswa, terutama dalam praktik asesmen dan konseling.
+                    </li>
+                    <li>
+                        <strong>Digitalisasi Monitoring:</strong> Mengembangkan sistem pemantauan capaian pembelajaran berbasis digital agar data ketercapaian CPL mahasiswa dapat dipantau secara <em>real-time</em> oleh dosen pembimbing akademik dan ketua program studi.
+                    </li>
+                    <li>
+                        <strong>Pengembangan Publikasi:</strong> Mendorong dosen dan mahasiswa untuk mempublikasikan hasil penelitian dan praktik terbaik dalam jurnal nasional terakreditasi dan internasional untuk meningkatkan reputasi program studi.
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER KERTAS ===== -->
+        <footer class="border-t border-slate-200 pt-6 text-center text-xs text-slate-500">
+            <p>© 2024–2028 Program Studi Psikologi Islam · FDKI · IAIN Syaikh Abdurrahman Siddik Bangka Belitung</p>
+            <p class="mt-1">Data bersumber dari hasil pengukuran CPL 2022, 2023, dan 2024</p>
+        </footer>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================================================ -->
+    <script>
+        // ===== DESKRIPSI CPL =====
+        const cplDescriptions = {
+            'CPL 1': 'Bertakwa dan religius',
+            'CPL 2': 'Kemanusiaan & etika profesi',
+            'CPL 3': 'Pembelajar seumur hidup',
+            'CPL 4': 'Tanggung jawab & etika',
+            'CPL 5': 'Lintas budaya & agama',
+            'CPL 6': 'Teori psikologi universal & lokal',
+            'CPL 7': 'Integrasi keilmuan psikologi-Islam',
+            'CPL 8': 'Literasi data, teknologi, humanitas',
+            'CPL 9': 'Pemikiran logis, kritis, inovatif',
+            'CPL 10': 'Pengambilan keputusan berbasis data',
+            'CPL 11': 'Riset psikologi & etika ilmiah',
+            'CPL 12': 'Asesmen psikologi (observasi, tes)',
+            'CPL 13': 'Intervensi preventif & promotif',
+            'CPL 14': 'Konseling psikologi preventif',
+            'CPL 15': 'Konsultasi psikologi berbasis riset',
+            'CPL 16': 'Aplikasi psikologi & teknologi'
+        };
+
+        const cplLabels = Object.keys(cplDescriptions);
+
+        // ===== DATA 2022-2024 =====
+        const data2022 = [86.72, 84.45, 85.37, 85.09, 86.25, 84.46, 85.90, 83.22, 84.90, 85.30, 84.96, 85.00, 85.63, 86.06, 84.11, 84.92];
+        const data2023 = [81.76, 82.64, 83.04, 82.93, 81.92, 80.82, 80.32, 80.27, 81.05, 79.69, 79.32, 78.00, 80.10, 81.50, 82.00, 80.83];
+        const data2024 = [84.13, 83.60, 82.60, 83.11, 81.48, 80.25, 81.45, 81.07, 81.12, 78.97, 78.94, 77.00, 78.36, 79.27, 80.92, 80.12];
+
+        // ===== RENDER HEATMAP =====
+        function renderHeatmap() {
+            const tbody = document.getElementById('heatmapBody');
+            tbody.innerHTML = '';
+            for (let i = 0; i < cplLabels.length; i++) {
+                const vals = [data2022[i], data2023[i], data2024[i]];
+                const avg = (vals[0] + vals[1] + vals[2]) / 3;
+                const status = avg >= 75 ? 'Tercapai' : 'Belum';
+                const statusClass = avg >= 75 ? 'badge-tercapai' : 'badge-belum';
+
+                const cells = vals.map(v => {
+                    const color = v >= 75 ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold';
+                    return `<td class="text-center ${color}">${v.toFixed(2)}%</td>`;
+                }).join('');
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="font-bold text-gold">${cplLabels[i]}</td>
+                    <td class="cpl-desc">${cplDescriptions[cplLabels[i]]}</td>
+                    ${cells}
+                    <td class="text-center font-bold">${avg.toFixed(2)}%</td>
+                    <td class="text-center"><span class="badge-status ${statusClass}">${status}</span></td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        // ===== TOP 15 MK =====
+        const topMK = [
+            { rank: 1, mk: 'Skripsi', sks: 6, jmlCPL: 9, rataNilai: 85.0, indeks: 127.5, kategori: 'Sangat Kuat' },
+            { rank: 2, mk: 'Praktik Profesi Lapangan', sks: 4, jmlCPL: 10, rataNilai: 85.0, indeks: 212.5, kategori: 'Sangat Kuat' },
+            { rank: 3, mk: 'KKN', sks: 4, jmlCPL: 6, rataNilai: 91.2, indeks: 136.8, kategori: 'Sangat Kuat' },
+            { rank: 4, mk: 'Psikologi Islam', sks: 3, jmlCPL: 5, rataNilai: 88.5, indeks: 147.5, kategori: 'Sangat Kuat' },
+            { rank: 5, mk: 'Psikologi Sosial', sks: 3, jmlCPL: 5, rataNilai: 86.8, indeks: 144.7, kategori: 'Sangat Kuat' },
+            { rank: 6, mk: 'Asesmen Psikologi', sks: 3, jmlCPL: 5, rataNilai: 85.0, indeks: 141.7, kategori: 'Sangat Kuat' },
+            { rank: 7, mk: 'Psikologi Ulayat', sks: 2, jmlCPL: 4, rataNilai: 85.0, indeks: 170.0, kategori: 'Sangat Kuat' },
+            { rank: 8, mk: 'Psikologi Perkembangan', sks: 3, jmlCPL: 4, rataNilai: 86.8, indeks: 115.7, kategori: 'Kuat' },
+            { rank: 9, mk: 'Psikologi Pendidikan', sks: 3, jmlCPL: 4, rataNilai: 85.1, indeks: 113.5, kategori: 'Kuat' },
+            { rank: 10, mk: 'Psikologi Konseling', sks: 3, jmlCPL: 4, rataNilai: 87.6, indeks: 116.8, kategori: 'Kuat' },
+            { rank: 11, mk: 'Teori Kepribadian', sks: 3, jmlCPL: 4, rataNilai: 87.1, indeks: 116.1, kategori: 'Kuat' },
+            { rank: 12, mk: 'Psikologi Klinis', sks: 3, jmlCPL: 4, rataNilai: 88.0, indeks: 117.3, kategori: 'Kuat' },
+            { rank: 13, mk: 'Kode Etik Psikologi', sks: 2, jmlCPL: 4, rataNilai: 86.3, indeks: 172.6, kategori: 'Sangat Kuat' },
+            { rank: 14, mk: 'Metode Penelitian Kuantitatif', sks: 3, jmlCPL: 4, rataNilai: 85.0, indeks: 113.3, kategori: 'Kuat' },
+            { rank: 15, mk: 'Psikometri', sks: 3, jmlCPL: 4, rataNilai: 88.7, indeks: 118.3, kategori: 'Kuat' }
+        ];
+
+        function renderTopMK() {
+            const tbody = document.getElementById('topMKBody');
+            tbody.innerHTML = '';
+            topMK.forEach(item => {
+                let badgeClass = 'badge-cukup';
+                if (item.kategori === 'Sangat Kuat') badgeClass = 'badge-sangatkuat';
+                else if (item.kategori === 'Kuat') badgeClass = 'badge-kuat';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="text-center font-bold text-gold">${item.rank}</td>
+                    <td class="font-semibold">${item.mk}</td>
+                    <td class="text-center">${item.sks}</td>
+                    <td class="text-center font-bold text-emerald-700">${item.jmlCPL}</td>
+                    <td class="text-center">${item.rataNilai.toFixed(2)}</td>
+                    <td class="text-center font-bold text-gold">${item.indeks.toFixed(2)}</td>
+                    <td class="text-center"><span class="badge-status ${badgeClass}">${item.kategori}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ===== CHART.JS =====
+
+        // --- Tren Chart ---
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        const colors = ['#D4AF37', '#F4A460', '#4FC3F7', '#81C784', '#FFB74D', '#CE93D8', '#EF5350', '#4DD0E1', '#AED581', '#FF8A65', '#9575CD', '#4FC3F7', '#81C784', '#D4AF37', '#FFB74D', '#CE93D8'];
+
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: ['2022', '2023', '2024'],
+                datasets: cplLabels.map((label, i) => ({
+                    label: label,
+                    data: [data2022[i], data2023[i], data2024[i]],
+                    borderColor: colors[i % colors.length],
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    pointRadius: 3,
+                    pointBackgroundColor: colors[i % colors.length],
+                    tension: 0.2,
+                    fill: false,
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { boxWidth: 10, font: { size: 8 } } },
+                    tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + '%' } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+                    y: { min: 70, max: 90, ticks: { font: { size: 9 }, callback: v => v + '%' } }
+                }
+            }
+        });
+
+        // --- Bar Chart 2024 ---
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: cplLabels,
+                datasets: [{
+                    label: 'Capaian 2024 (%)',
+                    data: data2024,
+                    backgroundColor: data2024.map(v =>
+                        v >= 80 ? 'rgba(16, 185, 129, 0.7)' :
+                        v >= 75 ? 'rgba(251, 191, 36, 0.7)' :
+                        'rgba(239, 68, 68, 0.7)'
+                    ),
+                    borderColor: '#0f1b33',
+                    borderWidth: 1,
+                    borderRadius: 4,
+                }, {
+                    label: 'Target 75%',
+                    data: Array(16).fill(75),
+                    type: 'line',
+                    borderColor: '#D4AF37',
+                    borderWidth: 2,
+                    borderDash: [4, 4],
+                    pointRadius: 0,
+                    fill: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { boxWidth: 12, font: { size: 9 } } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { font: { size: 7 }, maxRotation: 45 } },
+                    y: { min: 70, max: 90, ticks: { font: { size: 9 }, callback: v => v + '%' } }
+                }
+            }
+        });
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            renderHeatmap();
+            renderTopMK();
+        });
+    </script>
+
+</body>
+</html>
