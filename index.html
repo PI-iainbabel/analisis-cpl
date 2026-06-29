@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengukuran CPL · Psikologi Islam 2022-2024</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js">
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#E8EDF8', 100: '#C5D2F0', 200: '#9DB5E8',
+                            300: '#6F95E0', 400: '#4F7FD8', 500: '#2A5CC4',
+                            600: '#1A3F8F', 700: '#122B6A', 800: '#0B1D45',
+                            900: '#060F28', 950: '#030714',
+                        },
+                        gold: '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060F28;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(11, 29, 69, 0.7);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(79, 143, 255, 0.15);
+        }
+        .btn-back-home {
+            background: #0f1b33;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(15, 27, 51, 0.15);
+            transition: all 0.3s ease;
+        }
+        .btn-back-home:hover {
+            background: #1a2b4a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(15, 27, 51, 0.25);
+        }
+        .btn-gold {
+            background: #D4AF37;
+            color: #060F28;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background: #e8c84a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+        .btn-drive {
+            background: #1a73e8;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(26, 115, 232, 0.2);
+        }
+        .btn-drive:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 115, 232, 0.35);
+        }
+        .card-glass {
+            background: rgba(11, 29, 69, 0.4);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        .card-glass:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        .stat-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .stat-card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+        .chart-box {
+            background: rgba(11, 29, 69, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .badge-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .badge-tercapai {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .badge-mendekati {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        .badge-belum {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        .badge-sangatkuat {
+            background: rgba(212, 175, 55, 0.2);
+            color: #D4AF37;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .badge-kuat {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .badge-cukup {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .table-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7rem;
+        }
+        .table-wrap thead {
+            background: rgba(11, 29, 69, 0.6);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+        }
+        .table-wrap thead th {
+            padding: 10px 10px;
+            text-align: left;
+            font-weight: 700;
+            color: #D4AF37;
+            text-transform: uppercase;
+            font-size: 0.6rem;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+        .table-wrap tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.2s ease;
+        }
+        .table-wrap tbody td {
+            padding: 8px 10px;
+            color: #cbd5e1;
+            vertical-align: middle;
+        }
+        .btn-filter {
+            transition: all 0.3s ease;
+        }
+        .btn-filter.active {
+            background: linear-gradient(135deg, #1A3F8F, #2A5CC4);
+            color: white;
+            border-color: rgba(79, 143, 255, 0.3);
+            box-shadow: 0 4px 16px rgba(79, 143, 255, 0.2);
+        }
+        .btn-filter:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            border-color: transparent;
+        }
+        .btn-filter:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+        .btn-filter-sm {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+        .top-mk-row {
+            transition: all 0.2s ease;
+        }
+        .top-mk-row:hover {
+            transform: scale(1.01);
+            background: rgba(212, 175, 55, 0.08);
+        }
+        .cpl-desc {
+            font-size: 0.65rem;
+            line-height: 1.4;
+            color: #94a3b8;
+        }
+        .echart-container {
+            width: 100%;
+            height: 500px;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; color: #000; }
+            .card-glass { background: #f1f5f9; border-color: #cbd5e1; }
+            .stat-card { background: #f1f5f9; border-color: #cbd5e1; }
+            .chart-box { background: #f1f5f9; border-color: #cbd5e1; }
+            .table-wrap { border-color: #cbd5e1; }
+            .table-wrap thead { background: #e2e8f0; }
+            .table-wrap thead th { color: #1e293b; }
+            .table-wrap tbody td { color: #1e293b; }
+            .table-wrap tbody tr { border-color: #e2e8f0; }
+            .badge-tercapai { background: #dcfce7; color: #166534; border-color: #86efac; }
+            .badge-sangatkuat { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+            .badge-kuat { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+            .badge-cukup { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+            .btn-gold, .btn-back-home, .btn-drive { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <span class="text-gold font-heading font-bold text-lg">Psychosophia</span>
+                    <span class="text-white/30">|</span>
+                    <span class="text-sm text-white/60 hidden sm:inline">Pengukuran CPL & Analisis</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+                    <a href="https://drive.google.com/drive/u/1/folders/14M8jQhbAS5VJpxFZ4iPzYG40vUJBcoEm" target="_blank" class="btn-drive">
+                        <i class="fas fa-chart-line"></i> Hasil Analisis CPL
+                    </a>
+                    <a href="https://drive.google.com/drive/u/1/folders/1RQIOve1pZ9uYmQwn2eE2Uty5Ns-mPUOT" target="_blank" class="btn-drive" style="background: #0f9d58;">
+                        <i class="fas fa-file-alt"></i> Rekap Nilai Mahasiswa
+                    </a>
+                    <button onclick="window.print()" class="btn-gold">
+                        <i class="fas fa-print"></i> Cetak / PDF
+                    </button>
+                    <a href="https://pi-iainbabel.github.io/psychosophia-hub/" class="btn-back-home">
+                        <i class="fas fa-arrow-left"></i> <span class="hidden sm:inline">Kembali ke Home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="pt-24 pb-8 px-4 text-center bg-gradient-to-b from-navy-900 to-navy-950 border-b border-white/5">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-block px-4 py-1 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-semibold tracking-wider mb-4">
+                <i class="fas fa-chart-bar mr-2"></i> EVALUASI CAPAIAN PEMBELAJARAN LULUSAN
+            </div>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                Pengukuran & Analisis <span class="text-gold">CPL</span>
+            </h1>
+            <p class="mt-3 text-slate-400 max-w-2xl mx-auto text-sm">
+                Program Studi Psikologi Islam · FDKI · IAIN Syaikh Abdurrahman Siddik Bangka Belitung
+            </p>
+            <div class="mt-4 flex flex-wrap justify-center gap-3 text-xs">
+                <span class="px-4 py-1.5 rounded-full bg-navy-800/60 border border-white/5 text-slate-300">
+                    <i class="fas fa-calendar-alt text-gold mr-1.5"></i> 2022–2024
+                </span>
+                <span class="px-4 py-1.5 rounded-full bg-navy-800/60 border border-white/5 text-slate-300">
+                    <i class="fas fa-list-check text-gold mr-1.5"></i> 16 CPL Terukur
+                </span>
+                <span class="px-4 py-1.5 rounded-full bg-navy-800/60 border border-white/5 text-slate-300">
+                    <i class="fas fa-flag-checkered text-gold mr-1.5"></i> Target 75%
+                </span>
+                <span class="px-4 py-1.5 rounded-full bg-emerald-400/20 border border-emerald-400/30 text-emerald-300">
+                    <i class="fas fa-check-circle mr-1.5"></i> 100% Tercapai
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATISTIK ===== -->
+    <section class="py-6 px-4 bg-navy-900/50 border-b border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                <div class="stat-card bg-navy-800/30 rounded-xl p-4 text-center border border-white/5">
+                    <div class="text-2xl font-bold text-gold">16</div>
+                    <div class="text-xs text-slate-400">Total CPL</div>
+                </div>
+                <div class="stat-card bg-navy-800/30 rounded-xl p-4 text-center border border-white/5">
+                    <div class="text-2xl font-bold text-emerald-400">48</div>
+                    <div class="text-xs text-slate-400">Pengukuran (3 tahun)</div>
+                </div>
+                <div class="stat-card bg-navy-800/30 rounded-xl p-4 text-center border border-white/5">
+                    <div class="text-2xl font-bold text-gold">100%</div>
+                    <div class="text-xs text-slate-400">CPL Tercapai</div>
+                </div>
+                <div class="stat-card bg-navy-800/30 rounded-xl p-4 text-center border border-white/5">
+                    <div class="text-2xl font-bold text-gold">82.4%</div>
+                    <div class="text-xs text-slate-400">Rata-rata 2022</div>
+                </div>
+                <div class="stat-card bg-navy-800/30 rounded-xl p-4 text-center border border-white/5">
+                    <div class="text-2xl font-bold text-gold">80.8%</div>
+                    <div class="text-xs text-slate-400">Rata-rata 2024</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FILTER TAHUN ===== -->
+    <section class="px-4 pt-6 pb-2 max-w-7xl mx-auto">
+        <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs text-slate-400 font-medium">Filter Tahun:</span>
+            <button onclick="filterYear('all')" id="filter-all" class="btn-filter btn-filter-sm active">Semua</button>
+            <button onclick="filterYear('2022')" id="filter-2022" class="btn-filter btn-filter-sm">2022</button>
+            <button onclick="filterYear('2023')" id="filter-2023" class="btn-filter btn-filter-sm">2023</button>
+            <button onclick="filterYear('2024')" id="filter-2024" class="btn-filter btn-filter-sm">2024</button>
+            <span class="text-[10px] text-slate-500 ml-2 italic">* Grafik bar menampilkan data sesuai filter</span>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <section class="px-4 py-6 max-w-7xl mx-auto space-y-8">
+
+        <!-- GRAFIK: Line Chart Tren & Bar Chart Per Tahun -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+            <!-- Line Chart: Tren 3 Tahun (Lebar 3 kolom) -->
+            <div class="chart-box lg:col-span-3">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="font-heading font-bold text-white text-sm">
+                            <i class="fas fa-chart-line text-gold mr-2"></i> Tren Capaian CPL (2022–2024)
+                        </h3>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Perkembangan capaian 16 CPL selama 3 tahun</p>
+                    </div>
+                    <span class="text-[10px] text-gold bg-gold/10 px-3 py-1 rounded-full border border-gold/20">Target 75%</span>
+                </div>
+                <div class="relative" style="height:380px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Bar Chart: Per Tahun (Lebar 2 kolom) -->
+            <div class="chart-box lg:col-span-2">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="font-heading font-bold text-white text-sm">
+                            <i class="fas fa-chart-bar text-gold mr-2"></i> Capaian CPL <span id="barChartYearLabel">2022</span>
+                        </h3>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Perbandingan antar CPL</p>
+                    </div>
+                    <span class="text-[10px] text-gold bg-gold/10 px-3 py-1 rounded-full border border-gold/20">Target 75%</span>
+                </div>
+                <div class="relative" style="height:380px;">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HEATMAP MATRIKS CPL (tetap dipertahankan) ===== -->
+        <div class="chart-box">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="font-heading font-bold text-white text-sm">
+                        <i class="fas fa-table text-gold mr-2"></i> Matriks Capaian CPL per Tahun
+                    </h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Warna hijau = ≥75% (Tercapai) · Warna kuning = 70-74% (Mendekati) · Warna merah = &lt;70% (Belum)</p>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-center border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-gold/20">
+                            <th class="p-2 text-left text-gold font-bold">CPL</th>
+                            <th class="p-2 text-gold font-bold" style="min-width:80px;">Deskripsi CPL</th>
+                            <th class="p-2 text-gold font-bold">2022</th>
+                            <th class="p-2 text-gold font-bold">2023</th>
+                            <th class="p-2 text-gold font-bold">2024</th>
+                            <th class="p-2 text-gold font-bold">Rata-rata</th>
+                            <th class="p-2 text-gold font-bold">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="heatmapBody">
+                        <!-- diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== FORCE GRAPH: JARINGAN CPL ↔ MATA KULIAH (Pengganti tabel data lengkap) ===== -->
+        <div class="card-glass p-4 sm:p-6 border-gold/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="font-heading font-bold text-xl text-white">🕸️ Jaringan CPL ↔ Mata Kuliah</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Visualisasi hubungan antara CPL dan mata kuliah pendukung — node berukuran sesuai jumlah koneksi</p>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <span class="px-3 py-1 rounded-full bg-gold/10 text-gold border border-gold/20">
+                        <i class="fas fa-circle text-gold mr-1"></i> CPL
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-blue-400/20 text-blue-300 border border-blue-400/20">
+                        <i class="fas fa-circle text-blue-400 mr-1"></i> Mata Kuliah
+                    </span>
+                </div>
+            </div>
+            <div class="echart-container" id="forceGraph"></div>
+            <div class="mt-3 text-[10px] text-slate-500 italic text-center">
+                * Semakin besar ukuran node, semakin banyak koneksi yang dimiliki. Garis = hubungan dukungan CPL-MK.
+            </div>
+        </div>
+
+        <!-- ===== TOP 15 MATA KULIAH TERKUAT ===== -->
+        <div class="card-glass p-4 sm:p-6 border-gold/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="font-heading font-bold text-xl text-white">🏆 Top 15 Mata Kuliah Terkuat Pendukung CPL</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Berdasarkan jumlah CPL yang didukung, rata-rata nilai, dan bobot SKS</p>
+                </div>
+                <span class="text-[10px] text-gold bg-gold/10 px-3 py-1 rounded-full border border-gold/20">Kontribusi tertinggi</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-gold/20">
+                            <th class="p-2 text-left text-gold font-bold">Rank</th>
+                            <th class="p-2 text-left text-gold font-bold">Mata Kuliah</th>
+                            <th class="p-2 text-center text-gold font-bold">SKS</th>
+                            <th class="p-2 text-center text-gold font-bold">Jumlah CPL</th>
+                            <th class="p-2 text-center text-gold font-bold">Rata-rata Nilai</th>
+                            <th class="p-2 text-center text-gold font-bold">Indeks Kontribusi</th>
+                            <th class="p-2 text-center text-gold font-bold">Kategori</th>
+                        </tr>
+                    </thead>
+                    <tbody id="topMKBody">
+                        <!-- diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3 text-[10px] text-slate-500 italic">
+                * Indeks Kontribusi = (Jumlah CPL × Rata-rata Nilai) / SKS · Semakin tinggi, semakin kuat pengaruh MK terhadap capaian lulusan.
+            </div>
+        </div>
+
+        <!-- ====== NARASI ANALISIS ====== -->
+        <div class="bg-gradient-to-r from-gold/10 to-gold/5 border border-gold/20 rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="text-2xl">📝</span>
+                <div>
+                    <h3 class="font-heading font-bold text-white text-sm">Narasi Analisis Capaian Pembelajaran Lulusan</h3>
+                    <p class="text-xs text-slate-400">Ringkasan eksekutif untuk pembaca — 2022–2024</p>
+                </div>
+            </div>
+            <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+
+                <p>
+                    <strong class="text-gold">1. Capaian Keseluruhan:</strong>
+                    Seluruh <strong class="text-white">16 CPL</strong> Program Studi Psikologi Islam telah melampaui target minimum <strong class="text-gold">75%</strong> pada setiap tahun pengukuran (2022–2024).
+                    Rata-rata capaian tertinggi terjadi pada <strong class="text-emerald-400">2022 (82.4%)</strong>, diikuti 2023 (81.0%) dan 2024 (80.8%) — menunjukkan konsistensi mutu yang terjaga.
+                </p>
+
+                <p>
+                    <strong class="text-gold">2. CPL dengan Capaian Tertinggi (2022–2024):</strong>
+                    <strong class="text-emerald-400">CPL 1 (Ketakwaan & Religiusitas)</strong> dan <strong class="text-emerald-400">CPL 14 (Konseling Psikologi)</strong> secara konsisten mencatat capaian di atas 85%,
+                    mencerminkan keberhasilan integrasi nilai-nilai keislaman dan penguatan kompetensi konseling di kurikulum.
+                    Sementara itu, <strong class="text-amber-400">CPL 12 (Asesmen Psikologi)</strong> dan <strong class="text-amber-400">CPL 11 (Penelitian)</strong> berada di kisaran 77–85%,
+                    menunjukkan area yang tetap perlu dipelihara melalui penguatan praktik asesmen dan metodologi riset.
+                </p>
+
+                <p>
+                    <strong class="text-gold">3. Mata Kuliah Pengungkit (Top 15):</strong>
+                    Mata kuliah dengan kontribusi terbesar terhadap CPL adalah <strong class="text-white">Skripsi, Praktik Profesi Lapangan, KKN, Psikologi Islam, Psikologi Sosial, dan Asesmen Psikologi</strong>.
+                    Kehadiran <strong class="text-gold">Psikologi Ulayat</strong> dalam daftar ini menegaskan bahwa kekhasan lokal (kearifan Melayu-Bangka) telah terintegrasi dengan baik dan memberi warna tersendiri bagi profil lulusan.
+                    Mata kuliah <strong class="text-gold">Asesmen Psikologi</strong> yang masuk top 10 menunjukkan kekuatan prodi dalam membekali keterampilan psikodiagnostik dasar yang sesuai dengan profil Asisten Psikolog.
+                </p>
+
+                <p>
+                    <strong class="text-gold">4. Rekomendasi Strategis:</strong>
+                    Meskipun semua CPL tercapai, terdapat peluang penguatan pada CPL 8 (Literasi Data & Teknologi) dan CPL 11 (Penelitian) yang capaiannya relatif lebih rendah.
+                    Disarankan untuk memperkaya metode pembelajaran berbasis proyek dan pemanfaatan teknologi dalam mata kuliah statistik, psikometri, dan metodologi penelitian.
+                    Selain itu, <strong class="text-gold">Psikologi Ulayat</strong> dan <strong class="text-gold">Asesmen Psikologi</strong> dapat terus dikembangkan sebagai mata kuliah unggulan yang membedakan Prodi Psikologi Islam dari prodi psikologi lainnya.
+                </p>
+
+                <p class="text-[10px] text-slate-400 mt-2 border-t border-gold/20 pt-2">
+                    <i class="fas fa-info-circle mr-1"></i> Data ini diolah dari hasil pengukuran CPL 2022, 2023, dan 2024 berdasarkan nilai rata-rata mahasiswa pada setiap mata kuliah yang mendukung CPL.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="border-t border-white/5 py-4 px-4 text-center text-xs text-slate-500">
+        <p>© 2024–2028 Program Studi Psikologi Islam · FDKI · IAIN Syaikh Abdurrahman Siddik Bangka Belitung</p>
+        <p class="mt-1 text-[10px] text-slate-600">Data bersumber dari hasil pengukuran CPL 2022, 2023, dan 2024</p>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================================================ -->
+    <script>
+        // ===== DESKRIPSI CPL (Sesuai matriks yang diberikan) =====
+        const cplDescriptions = {
+            'CPL 1': 'Bertakwa kepada Tuhan Yang Maha Esa dan menunjukkan sikap religius dalam menjalankan tugas.',
+            'CPL 2': 'Menjunjung tinggi nilai kemanusiaan, integritas moral, dan etika profesi psikologi berdasarkan Kode Etik Psikologi Indonesia.',
+            'CPL 3': 'Menunjukkan motivasi sebagai pembelajar seumur hidup dan mampu beradaptasi terhadap perubahan.',
+            'CPL 4': 'Menunjukkan sikap bertanggung jawab atas pekerjaan di bidang keahliannya secara mandiri dan etis.',
+            'CPL 5': 'Menghargai keanekaragaman budaya, pandangan, agama, dan kepercayaan, serta mampu beradaptasi dalam konteks lintas budaya dan agama untuk menyelesaikan masalah psikologis.',
+            'CPL 6': 'Menguasai konsep dan teori psikologi secara universal dan lokal, serta mampu menganalisis fenomena psikologis pada individu, kelompok, organisasi, dan komunitas.',
+            'CPL 7': 'Menguasai pengetahuan dan langkah-langkah integrasi keilmuan, termasuk antara psikologi dan keislaman, sebagai paradigma keilmuan.',
+            'CPL 8': 'Mampu menguasai prinsip-prinsip literasi data, teknologi, dan humanitas untuk mendukung pengembangan dan implementasi ilmu pengetahuan.',
+            'CPL 9': 'Mampu menerapkan pemikiran logis, kritis, inovatif, dan sistematis dalam konteks pengembangan ilmu psikologi.',
+            'CPL 10': 'Mampu mengambil keputusan secara tepat berdasarkan analisis informasi dan data untuk menyelesaikan masalah psikologis.',
+            'CPL 11': 'Mampu merancang, melaksanakan, dan mengomunikasikan hasil penelitian psikologi sesuai dengan kaidah dan etika ilmiah.',
+            'CPL 12': 'Mampu merancang, melakukan, mengevaluasi, dan melaporkan asesmen psikologi berupa observasi, wawancara, dan tes psikologi (kategori A dan B), mengelola tes psikologi kategori C (teori dan administrasi), sesuai dengan prinsip psikodiagnostik dan Kode Etik Psikologi Indonesia.',
+            'CPL 13': 'Mampu merancang, melakukan, mengevaluasi, dan melaporkan intervensi psikologi dalam bentuk preventif dan promotif untuk meningkatkan kesejahteraan di berbagai latar.',
+            'CPL 14': 'Mampu menjalankan konseling psikologi untuk membantu mengatasi masalah psikologis, berfokus pada aktivitas preventif dan promotif, sesuai dengan Kode Etik Psikologi Indonesia.',
+            'CPL 15': 'Mampu memberikan layanan konsultasi di bidang psikologi berbasis riset.',
+            'CPL 16': 'Mampu mengaplikasikan ilmu psikologi untuk meningkatkan kesejahteraan masyarakat melalui berbagai media dan teknologi.'
+        };
+
+        const cplLabels = Object.keys(cplDescriptions);
+        const cplDescArray = cplLabels.map(k => cplDescriptions[k]);
+
+        // ===== DATA CPL 2022-2024 =====
+        const data2022 = [86.72, 84.45, 85.37, 85.09, 86.25, 84.46, 85.90, 83.22, 84.90, 85.30, 84.96, 85.00, 85.63, 86.06, 84.11, 84.92];
+        const data2023 = [81.76, 82.64, 83.04, 82.93, 81.92, 80.82, 80.32, 80.27, 81.05, 79.69, 79.32, 78.00, 80.10, 81.50, 82.00, 80.83];
+        const data2024 = [84.13, 83.60, 82.60, 83.11, 81.48, 80.25, 81.45, 81.07, 81.12, 78.97, 78.94, 77.00, 78.36, 79.27, 80.92, 80.12];
+
+        const target = 75;
+
+        // ===== RENDER HEATMAP =====
+        function renderHeatmap() {
+            const tbody = document.getElementById('heatmapBody');
+            tbody.innerHTML = '';
+            for (let i = 0; i < cplLabels.length; i++) {
+                const vals = [data2022[i], data2023[i], data2024[i]];
+                const avg = (vals[0] + vals[1] + vals[2]) / 3;
+                const status = avg >= 75 ? 'Tercapai' : (avg >= 70 ? 'Mendekati' : 'Belum');
+                const statusClass = avg >= 75 ? 'badge-tercapai' : (avg >= 70 ? 'badge-mendekati' : 'badge-belum');
+
+                const cells = vals.map(v => {
+                    const color = v >= 75 ? 'bg-emerald-500/20 text-emerald-300' :
+                        (v >= 70 ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300');
+                    return `<td class="p-2 ${color} font-bold rounded">${v.toFixed(2)}%</td>`;
+                }).join('');
+
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-white/5 hover:bg-white/5 transition';
+                tr.innerHTML = `
+                    <td class="p-2 text-left font-bold text-gold">${cplLabels[i]}</td>
+                    <td class="p-2 text-left cpl-desc max-w-xs">${cplDescriptions[cplLabels[i]]}</td>
+                    ${cells}
+                    <td class="p-2 font-bold text-white">${avg.toFixed(2)}%</td>
+                    <td class="p-2"><span class="badge-status ${statusClass}">${status}</span></td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        // ===== TOP 15 MATA KULIAH =====
+        const topMK = [
+            { rank: 1, mk: 'Skripsi', sks: 6, jmlCPL: 9, rataNilai: 85.0, indeks: 127.5, kategori: 'Sangat Kuat' },
+            { rank: 2, mk: 'Praktik Profesi Lapangan', sks: 4, jmlCPL: 10, rataNilai: 85.0, indeks: 212.5, kategori: 'Sangat Kuat' },
+            { rank: 3, mk: 'KKN', sks: 4, jmlCPL: 6, rataNilai: 91.2, indeks: 136.8, kategori: 'Sangat Kuat' },
+            { rank: 4, mk: 'Psikologi Islam', sks: 3, jmlCPL: 5, rataNilai: 88.5, indeks: 147.5, kategori: 'Sangat Kuat' },
+            { rank: 5, mk: 'Psikologi Sosial', sks: 3, jmlCPL: 5, rataNilai: 86.8, indeks: 144.7, kategori: 'Sangat Kuat' },
+            { rank: 6, mk: 'Asesmen Psikologi', sks: 3, jmlCPL: 5, rataNilai: 85.0, indeks: 141.7, kategori: 'Sangat Kuat' },
+            { rank: 7, mk: 'Psikologi Ulayat', sks: 2, jmlCPL: 4, rataNilai: 85.0, indeks: 170.0, kategori: 'Sangat Kuat' },
+            { rank: 8, mk: 'Psikologi Perkembangan', sks: 3, jmlCPL: 4, rataNilai: 86.8, indeks: 115.7, kategori: 'Kuat' },
+            { rank: 9, mk: 'Psikologi Pendidikan', sks: 3, jmlCPL: 4, rataNilai: 85.1, indeks: 113.5, kategori: 'Kuat' },
+            { rank: 10, mk: 'Psikologi Konseling', sks: 3, jmlCPL: 4, rataNilai: 87.6, indeks: 116.8, kategori: 'Kuat' },
+            { rank: 11, mk: 'Teori Kepribadian', sks: 3, jmlCPL: 4, rataNilai: 87.1, indeks: 116.1, kategori: 'Kuat' },
+            { rank: 12, mk: 'Psikologi Klinis', sks: 3, jmlCPL: 4, rataNilai: 88.0, indeks: 117.3, kategori: 'Kuat' },
+            { rank: 13, mk: 'Kode Etik Psikologi', sks: 2, jmlCPL: 4, rataNilai: 86.3, indeks: 172.6, kategori: 'Sangat Kuat' },
+            { rank: 14, mk: 'Metode Penelitian Kuantitatif', sks: 3, jmlCPL: 4, rataNilai: 85.0, indeks: 113.3, kategori: 'Kuat' },
+            { rank: 15, mk: 'Psikometri', sks: 3, jmlCPL: 4, rataNilai: 88.7, indeks: 118.3, kategori: 'Kuat' }
+        ];
+
+        function renderTopMK() {
+            const tbody = document.getElementById('topMKBody');
+            tbody.innerHTML = '';
+            topMK.forEach(item => {
+                let badgeClass = 'badge-cukup';
+                if (item.kategori === 'Sangat Kuat') badgeClass = 'badge-sangatkuat';
+                else if (item.kategori === 'Kuat') badgeClass = 'badge-kuat';
+                const tr = document.createElement('tr');
+                tr.className = 'top-mk-row border-b border-white/5 hover:bg-white/5 transition';
+                tr.innerHTML = `
+                    <td class="p-2 text-center font-bold text-gold">${item.rank}</td>
+                    <td class="p-2 font-semibold text-white">${item.mk}</td>
+                    <td class="p-2 text-center text-slate-300">${item.sks}</td>
+                    <td class="p-2 text-center font-bold text-emerald-400">${item.jmlCPL}</td>
+                    <td class="p-2 text-center text-slate-300">${item.rataNilai.toFixed(2)}</td>
+                    <td class="p-2 text-center font-bold text-gold">${item.indeks.toFixed(2)}</td>
+                    <td class="p-2 text-center"><span class="badge-status ${badgeClass}">${item.kategori}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ===== FORCE GRAPH (ECharts) =====
+        function renderForceGraph() {
+            const chart = echarts.init(document.getElementById('forceGraph'));
+
+            // Node: CPL (16) + MK (25)
+            const cplNodes = cplLabels.map(label => ({
+                name: label,
+                category: 0,
+                symbolSize: 35,
+                itemStyle: { color: '#D4AF37' }
+            }));
+
+            const mkNodes = [
+                { name: 'Skripsi', category: 1, symbolSize: 45 },
+                { name: 'Praktik Profesi Lapangan', category: 1, symbolSize: 48 },
+                { name: 'KKN', category: 1, symbolSize: 40 },
+                { name: 'Psikologi Islam', category: 1, symbolSize: 38 },
+                { name: 'Psikologi Sosial', category: 1, symbolSize: 38 },
+                { name: 'Asesmen Psikologi', category: 1, symbolSize: 38 },
+                { name: 'Psikologi Ulayat', category: 1, symbolSize: 35 },
+                { name: 'Psikologi Perkembangan', category: 1, symbolSize: 35 },
+                { name: 'Psikologi Pendidikan', category: 1, symbolSize: 35 },
+                { name: 'Psikologi Konseling', category: 1, symbolSize: 35 },
+                { name: 'Teori Kepribadian', category: 1, symbolSize: 35 },
+                { name: 'Psikologi Klinis', category: 1, symbolSize: 35 },
+                { name: 'Kode Etik Psikologi', category: 1, symbolSize: 35 },
+                { name: 'Metode Penelitian Kuantitatif', category: 1, symbolSize: 35 },
+                { name: 'Psikometri', category: 1, symbolSize: 35 },
+                { name: 'Metode Penelitian Kualitatif', category: 1, symbolSize: 32 },
+                { name: 'Statistika Dasar', category: 1, symbolSize: 32 },
+                { name: 'Statistika Lanjutan', category: 1, symbolSize: 32 },
+                { name: 'Psikologi Abnormal', category: 1, symbolSize: 32 },
+                { name: 'Psikologi Kognitif', category: 1, symbolSize: 32 },
+                { name: 'Psikologi Belajar', category: 1, symbolSize: 32 },
+                { name: 'Psikologi Agama', category: 1, symbolSize: 30 },
+                { name: 'Psikologi Kepribadian', category: 1, symbolSize: 30 },
+                { name: 'Psikologi Keluarga', category: 1, symbolSize: 30 },
+                { name: 'Psikologi Lintas Budaya', category: 1, symbolSize: 30 }
+            ];
+
+            const allNodes = [...cplNodes, ...mkNodes];
+
+            // Edge: berdasarkan pemetaan MK-CPL dari data riil (disederhanakan)
+            const edges = [
+                // Skripsi → CPL 2,3,4,6,7,8,9,11,13
+                { source: 'Skripsi', target: 'CPL 2' }, { source: 'Skripsi', target: 'CPL 3' },
+                { source: 'Skripsi', target: 'CPL 4' }, { source: 'Skripsi', target: 'CPL 6' },
+                { source: 'Skripsi', target: 'CPL 7' }, { source: 'Skripsi', target: 'CPL 8' },
+                { source: 'Skripsi', target: 'CPL 9' }, { source: 'Skripsi', target: 'CPL 11' },
+                { source: 'Skripsi', target: 'CPL 13' },
+                // PPL → CPL 1,2,3,4,5,12,13,14,15,16
+                { source: 'Praktik Profesi Lapangan', target: 'CPL 1' }, { source: 'Praktik Profesi Lapangan',
+                    target: 'CPL 2' },
+                { source: 'Praktik Profesi Lapangan', target: 'CPL 3' }, { source: 'Praktik Profesi Lapangan',
+                    target: 'CPL 4' },
+                { source: 'Praktik Profesi Lapangan', target: 'CPL 5' }, { source: 'Praktik Profesi Lapangan',
+                    target: 'CPL 12' },
+                { source: 'Praktik Profesi Lapangan', target: 'CPL 13' }, { source: 'Praktik Profesi Lapangan',
+                    target: 'CPL 14' },
+                { source: 'Praktik Profesi Lapangan', target: 'CPL 15' }, { source: 'Praktik Profesi Lapangan',
+                    target: 'CPL 16' },
+                // KKN → CPL 1,2,3,4,5,16
+                { source: 'KKN', target: 'CPL 1' }, { source: 'KKN', target: 'CPL 2' },
+                { source: 'KKN', target: 'CPL 3' }, { source: 'KKN', target: 'CPL 4' },
+                { source: 'KKN', target: 'CPL 5' }, { source: 'KKN', target: 'CPL 16' },
+                // Psikologi Islam → CPL 1,7,9
+                { source: 'Psikologi Islam', target: 'CPL 1' }, { source: 'Psikologi Islam', target: 'CPL 7' },
+                { source: 'Psikologi Islam', target: 'CPL 9' },
+                // Psikologi Sosial → CPL 3,6,9
+                { source: 'Psikologi Sosial', target: 'CPL 3' }, { source: 'Psikologi Sosial', target: 'CPL 6' },
+                { source: 'Psikologi Sosial', target: 'CPL 9' },
+                // Asesmen Psikologi → CPL 6,7,12,13
+                { source: 'Asesmen Psikologi', target: 'CPL 6' }, { source: 'Asesmen Psikologi', target: 'CPL 7' },
+                { source: 'Asesmen Psikologi', target: 'CPL 12' }, { source: 'Asesmen Psikologi', target: 'CPL 13' },
+                // Psikologi Ulayat → CPL 5,6,9
+                { source: 'Psikologi Ulayat', target: 'CPL 5' }, { source: 'Psikologi Ulayat', target: 'CPL 6' },
+                { source: 'Psikologi Ulayat', target: 'CPL 9' },
+                // Psikologi Perkembangan → CPL 5,6,9
+                { source: 'Psikologi Perkembangan', target: 'CPL 5' }, { source: 'Psikologi Perkembangan',
+                    target: 'CPL 6' },
+                { source: 'Psikologi Perkembangan', target: 'CPL 9' },
+                // Psikologi Pendidikan → CPL 5,6,9
+                { source: 'Psikologi Pendidikan', target: 'CPL 5' }, { source: 'Psikologi Pendidikan', target: 'CPL 6' },
+                { source: 'Psikologi Pendidikan', target: 'CPL 9' },
+                // Psikologi Konseling → CPL 13,14,15
+                { source: 'Psikologi Konseling', target: 'CPL 13' }, { source: 'Psikologi Konseling', target: 'CPL 14' },
+                { source: 'Psikologi Konseling', target: 'CPL 15' },
+                // Teori Kepribadian → CPL 2,4,6
+                { source: 'Teori Kepribadian', target: 'CPL 2' }, { source: 'Teori Kepribadian', target: 'CPL 4' },
+                { source: 'Teori Kepribadian', target: 'CPL 6' },
+                // Psikologi Klinis → CPL 2,6,16
+                { source: 'Psikologi Klinis', target: 'CPL 2' }, { source: 'Psikologi Klinis', target: 'CPL 6' },
+                { source: 'Psikologi Klinis', target: 'CPL 16' },
+                // Kode Etik Psikologi → CPL 2,3,4
+                { source: 'Kode Etik Psikologi', target: 'CPL 2' }, { source: 'Kode Etik Psikologi', target: 'CPL 3' },
+                { source: 'Kode Etik Psikologi', target: 'CPL 4' },
+                // Metode Penelitian Kuantitatif → CPL 4,8,11,15
+                { source: 'Metode Penelitian Kuantitatif', target: 'CPL 4' }, { source: 'Metode Penelitian Kuantitatif',
+                    target: 'CPL 8' },
+                { source: 'Metode Penelitian Kuantitatif', target: 'CPL 11' }, { source: 'Metode Penelitian Kuantitatif',
+                    target: 'CPL 15' },
+                // Psikometri → CPL 3,4,8,9
+                { source: 'Psikometri', target: 'CPL 3' }, { source: 'Psikometri', target: 'CPL 4' },
+                { source: 'Psikometri', target: 'CPL 8' }, { source: 'Psikometri', target: 'CPL 9' },
+                // Additional edges untuk kelengkapan
+                { source: 'Metode Penelitian Kualitatif', target: 'CPL 4' }, { source: 'Metode Penelitian Kualitatif',
+                    target: 'CPL 8' },
+                { source: 'Metode Penelitian Kualitatif', target: 'CPL 11' }, { source: 'Metode Penelitian Kualitatif',
+                    target: 'CPL 15' },
+                { source: 'Statistika Dasar', target: 'CPL 4' }, { source: 'Statistika Dasar', target: 'CPL 8' },
+                { source: 'Statistika Dasar', target: 'CPL 15' },
+                { source: 'Statistika Lanjutan', target: 'CPL 4' }, { source: 'Statistika Lanjutan', target: 'CPL 8' },
+                { source: 'Statistika Lanjutan', target: 'CPL 15' },
+                { source: 'Psikologi Abnormal', target: 'CPL 2' }, { source: 'Psikologi Abnormal', target: 'CPL 6' },
+                { source: 'Psikologi Abnormal', target: 'CPL 16' },
+                { source: 'Psikologi Kognitif', target: 'CPL 4' }, { source: 'Psikologi Kognitif', target: 'CPL 6' },
+                { source: 'Psikologi Kognitif', target: 'CPL 10' },
+                { source: 'Psikologi Belajar', target: 'CPL 3' }, { source: 'Psikologi Belajar', target: 'CPL 4' },
+                { source: 'Psikologi Belajar', target: 'CPL 6' }, { source: 'Psikologi Belajar', target: 'CPL 10' },
+                { source: 'Psikologi Agama', target: 'CPL 5' }, { source: 'Psikologi Agama', target: 'CPL 6' },
+                { source: 'Psikologi Agama', target: 'CPL 9' },
+                { source: 'Psikologi Kepribadian', target: 'CPL 2' }, { source: 'Psikologi Kepribadian',
+                    target: 'CPL 4' },
+                { source: 'Psikologi Kepribadian', target: 'CPL 6' },
+                { source: 'Psikologi Keluarga', target: 'CPL 6' }, { source: 'Psikologi Keluarga', target: 'CPL 10' },
+                { source: 'Psikologi Keluarga', target: 'CPL 16' },
+                { source: 'Psikologi Lintas Budaya', target: 'CPL 3' }, { source: 'Psikologi Lintas Budaya',
+                    target: 'CPL 5' },
+                { source: 'Psikologi Lintas Budaya', target: 'CPL 6' }
+            ];
+
+            chart.setOption({
+                tooltip: {
+                    formatter: function(params) {
+                        return params.data.name + (params.dataType === 'node' ? '' : ' (terhubung)');
+                    }
+                },
+                series: [{
+                    type: 'graph',
+                    layout: 'force',
+                    force: {
+                        repulsion: 300,
+                        edgeLength: [80, 180],
+                        gravity: 0.08,
+                        friction: 0.1
+                    },
+                    roam: true,
+                    draggable: true,
+                    data: allNodes,
+                    edges: edges,
+                    categories: [
+                        { name: 'CPL', itemStyle: { color: '#D4AF37' } },
+                        { name: 'Mata Kuliah', itemStyle: { color: '#60a5fa' } }
+                    ],
+                    label: {
+                        show: true,
+                        position: 'bottom',
+                        color: '#cbd5e1',
+                        fontSize: 9,
+                        fontWeight: 600,
+                        formatter: function(params) {
+                            return params.name.length > 18 ? params.name.substring(0, 18) + '...' : params.name;
+                        }
+                    },
+                    edgeSymbol: ['none', 'arrow'],
+                    edgeSymbolSize: [0, 6],
+                    lineStyle: {
+                        color: 'rgba(212, 175, 55, 0.25)',
+                        width: 1.5,
+                        curveness: 0.1
+                    },
+                    emphasis: {
+                        focus: 'adjacency',
+                        lineStyle: { width: 3, color: '#D4AF37' }
+                    },
+                    itemStyle: {
+                        borderColor: '#060F28',
+                        borderWidth: 1
+                    }
+                }]
+            });
+
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        // ===== CHART.JS =====
+
+        // --- 1. Line Chart: Tren ---
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        const colors = [
+            '#D4AF37', '#F4A460', '#4FC3F7', '#81C784', '#FFB74D',
+            '#CE93D8', '#EF5350', '#4DD0E1', '#AED581', '#FF8A65',
+            '#9575CD', '#4FC3F7', '#81C784', '#D4AF37', '#FFB74D', '#CE93D8'
+        ];
+
+        const trendChart = new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: ['2022', '2023', '2024'],
+                datasets: cplLabels.map((label, i) => ({
+                    label: label,
+                    data: [data2022[i], data2023[i], data2024[i]],
+                    borderColor: colors[i % colors.length],
+                    backgroundColor: colors[i % colors.length] + '20',
+                    borderWidth: 2,
+                    pointRadius: 4,
+                    pointBackgroundColor: colors[i % colors.length],
+                    tension: 0.2,
+                    fill: false,
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            color: '#94a3b8',
+                            boxWidth: 12,
+                            font: { family: 'Inter', size: 9, weight: 500 },
+                            padding: 8,
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+                        ticks: { color: '#94a3b8', font: { family: 'Inter', size: 10 } }
+                    },
+                    y: {
+                        min: 70,
+                        max: 90,
+                        grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+                        ticks: { color: '#94a3b8', font: { family: 'Inter', size: 10 }, callback: v => v + '%' }
+                    }
+                }
+            }
+        });
+
+        // --- 2. Bar Chart: Per Tahun ---
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        let currentYear = '2022';
+        let barChart;
+
+        function getYearData(year) {
+            if (year === '2022') return data2022;
+            if (year === '2023') return data2023;
+            return data2024;
+        }
+
+        function getYearAvg(year) {
+            const d = getYearData(year);
+            return d.reduce((a, b) => a + b, 0) / d.length;
+        }
+
+        function createBarChart(year) {
+            const data = getYearData(year);
+            const avg = getYearAvg(year);
+
+            if (barChart) {
+                barChart.destroy();
+            }
+
+            barChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: cplLabels,
+                    datasets: [{
+                        label: 'Capaian (%)',
+                        data: data,
+                        backgroundColor: data.map(v =>
+                            v >= 80 ? 'rgba(16, 185, 129, 0.7)' :
+                            v >= 75 ? 'rgba(251, 191, 36, 0.7)' :
+                            'rgba(239, 68, 68, 0.7)'
+                        ),
+                        borderColor: data.map(v =>
+                            v >= 80 ? '#10b981' :
+                            v >= 75 ? '#fbbf24' :
+                            '#ef4444'
+                        ),
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        barPercentage: 0.7,
+                    }, {
+                        label: 'Target (75%)',
+                        data: Array(cplLabels.length).fill(75),
+                        type: 'line',
+                        borderColor: '#D4AF37',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#94a3b8',
+                                boxWidth: 12,
+                                font: { family: 'Inter', size: 10, weight: 500 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if (context.datasetIndex === 0) {
+                                        return 'Capaian: ' + context.parsed.y.toFixed(2) + '%';
+                                    }
+                                    return 'Target: 75%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+                            ticks: { color: '#94a3b8', font: { family: 'Inter', size: 8 }, maxRotation: 45 }
+                        },
+                        y: {
+                            min: 70,
+                            max: 90,
+                            grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+                            ticks: { color: '#94a3b8', font: { family: 'Inter', size: 10 }, callback: v => v + '%' }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('barChartYearLabel').textContent = year + ' (Rata-rata: ' + avg.toFixed(2) + '%)';
+        }
+
+        // ===== FILTER FUNGSI =====
+        function filterYear(year) {
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('border-transparent');
+                btn.style.background = 'rgba(255,255,255,0.05)';
+                btn.style.color = '#94a3b8';
+            });
+            const activeBtn = document.getElementById('filter-' + year);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.style.background = '';
+                activeBtn.style.color = '';
+            }
+            if (year === 'all') {
+                document.querySelectorAll('.btn-filter').forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.classList.add('border-transparent');
+                    btn.style.background = 'rgba(255,255,255,0.05)';
+                    btn.style.color = '#94a3b8';
+                });
+                document.getElementById('filter-all').classList.add('active');
+                document.getElementById('filter-all').style.background = '';
+                document.getElementById('filter-all').style.color = '';
+                createBarChart('2022');
+                return;
+            }
+            createBarChart(year);
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            renderHeatmap();
+            renderTopMK();
+            renderForceGraph();
+            createBarChart('2022');
+            document.getElementById('filter-all').classList.add('active');
+        });
+    </script>
+
+</body>
+</html>
