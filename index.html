@@ -58,6 +58,106 @@
             backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(79, 143, 255, 0.15);
         }
+
+        /* ===== GAYA NAVIGASI KONSISTEN DENGAN TATA KELOLA ===== */
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: 1px solid transparent;
+        }
+        .btn-nav-home {
+            background: rgba(255, 255, 255, 0.04);
+            color: #94a3b8;
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+        .btn-nav-home:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+        .btn-nav-tree {
+            background: rgba(82, 183, 136, 0.06);
+            color: #52B788;
+            border-color: rgba(82, 183, 136, 0.1);
+        }
+        .btn-nav-tree:hover {
+            background: rgba(82, 183, 136, 0.12);
+            border-color: #52B788;
+            transform: translateY(-2px);
+        }
+        .btn-nav-drive {
+            background: rgba(26, 115, 232, 0.08);
+            color: #4F7FD8;
+            border-color: rgba(26, 115, 232, 0.1);
+        }
+        .btn-nav-drive:hover {
+            background: rgba(26, 115, 232, 0.15);
+            border-color: #4F7FD8;
+            transform: translateY(-2px);
+        }
+        .btn-nav-drive-green {
+            background: rgba(15, 157, 88, 0.08);
+            color: #34a853;
+            border-color: rgba(15, 157, 88, 0.1);
+        }
+        .btn-nav-drive-green:hover {
+            background: rgba(15, 157, 88, 0.15);
+            border-color: #34a853;
+            transform: translateY(-2px);
+        }
+        .btn-nav-gold {
+            background: rgba(212, 175, 55, 0.06);
+            color: #D4AF37;
+            border-color: rgba(212, 175, 55, 0.1);
+        }
+        .btn-nav-gold:hover {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: #D4AF37;
+            transform: translateY(-2px);
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 4px;
+            font-size: 0.8rem;
+            padding: 8px 0;
+        }
+        .breadcrumb a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .breadcrumb a:hover {
+            color: #D4AF37;
+        }
+        .breadcrumb .separator {
+            color: #475569;
+            font-size: 0.6rem;
+            margin: 0 2px;
+        }
+        .breadcrumb .current {
+            color: #e2e8f0;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .breadcrumb .current i {
+            color: #D4AF37;
+            font-size: 0.9rem;
+        }
+
         .btn-back-home {
             background: #0f1b33;
             color: #fff;
@@ -95,25 +195,7 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
         }
-        .btn-drive {
-            background: #1a73e8;
-            color: #fff;
-            padding: 8px 18px;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 16px rgba(26, 115, 232, 0.2);
-        }
-        .btn-drive:hover {
-            background: #1557b0;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(26, 115, 232, 0.35);
-        }
+
         .card-glass {
             background: rgba(11, 29, 69, 0.4);
             backdrop-filter: blur(4px);
@@ -285,33 +367,55 @@
             .table-12b .trend-up { color: #065f46 !important; }
             .table-12b .trend-down { color: #991b1b !important; }
         }
+        @media (max-width: 640px) {
+            .breadcrumb { font-size: 0.7rem; }
+            .btn-nav { font-size: 0.7rem; padding: 4px 12px; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- ===== NAVBAR ===== -->
+    <!-- ========================================================== -->
+    <!-- NAVBAR DENGAN BREADCRUMB (KONSISTEN DENGAN TATA KELOLA)   -->
+    <!-- ========================================================== -->
     <nav class="glass-nav fixed top-0 left-0 right-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center gap-3">
-                    <span class="text-gold font-heading font-bold text-lg">Psychosophia</span>
-                    <span class="text-white/30">|</span>
-                    <span class="text-sm text-white/60 hidden sm:inline">Pengukuran & Analisis CPL</span>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between py-3 gap-2">
+
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="https://pi-iainbabel.github.io/psychosophia-hub/" title="Kembali ke Home">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <span class="separator"><i class="fas fa-chevron-right"></i></span>
+                    <a href="https://pi-iainbabel.github.io/kurikulum/" title="Kembali ke Kurikulum">
+                        <i class="fas fa-book"></i> Kurikulum
+                    </a>
+                    <span class="separator"><i class="fas fa-chevron-right"></i></span>
+                    <span class="current">
+                        <i class="fas fa-chart-bar"></i> Pengukuran CPL
+                    </span>
                 </div>
-                <div class="flex items-center gap-2 flex-wrap justify-end">
-                    <a href="https://drive.google.com/drive/u/1/folders/14M8jQhbAS5VJpxFZ4iPzYG40vUJBcoEm" target="_blank" class="btn-drive">
+
+                <!-- Tombol kanan: Hasil Analisis, Rekap Nilai, Laporan, Tree, Home -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <a href="https://drive.google.com/drive/u/1/folders/14M8jQhbAS5VJpxFZ4iPzYG40vUJBcoEm" target="_blank" class="btn-nav btn-nav-drive">
                         <i class="fas fa-chart-line"></i> Hasil Analisis CPL
                     </a>
-                    <a href="https://drive.google.com/drive/u/1/folders/1RQIOve1pZ9uYmQwn2eE2Uty5Ns-mPUOT" target="_blank" class="btn-drive" style="background: #0f9d58;">
-                        <i class="fas fa-file-alt"></i> Rekap Nilai Mahasiswa
+                    <a href="https://drive.google.com/drive/u/1/folders/1RQIOve1pZ9uYmQwn2eE2Uty5Ns-mPUOT" target="_blank" class="btn-nav btn-nav-drive-green">
+                        <i class="fas fa-file-alt"></i> Rekap Nilai
                     </a>
-                      <a href="https://pi-iainbabel.github.io/analisis-cpl/lap_cpl.html" target="_blank" class="btn-drive">
-                        <i class="fas fa-chart-line"></i> Laporan CPL
-                    </button>
-                    <a href="https://pi-iainbabel.github.io/psychosophia-hub/" class="btn-back-home">
-                        <i class="fas fa-arrow-left"></i> <span class="hidden sm:inline">Kembali ke Home</span>
+                    <a href="https://pi-iainbabel.github.io/analisis-cpl/lap_cpl.html" target="_blank" class="btn-nav btn-nav-gold">
+                        <i class="fas fa-flag-checkered"></i> Laporan CPL
+                    </a>
+                    <a href="https://pi-iainbabel.github.io/psychosophia-hub/struktur-konten.html" class="btn-nav btn-nav-tree" title="Pohon Pengetahuan">
+                        <i class="fas fa-tree"></i> Tree
+                    </a>
+                    <a href="https://pi-iainbabel.github.io/psychosophia-hub/" class="btn-nav btn-nav-home" title="Kembali ke Home">
+                        <i class="fas fa-arrow-left"></i> Home
                     </a>
                 </div>
+
             </div>
         </div>
     </nav>
@@ -385,7 +489,7 @@
         </div>
     </section>
 
-    <!-- ===== MAIN CONTENT ===== -->
+    <!-- ===== MAIN CONTENT (sama seperti sebelumnya) ===== -->
     <section class="px-4 py-6 max-w-7xl mx-auto space-y-8">
 
         <!-- GRAFIK: Line Chart Tren & Bar Chart Per Tahun -->
@@ -626,7 +730,7 @@
     </footer>
 
     <!-- ============================================================ -->
-    <!-- JAVASCRIPT -->
+    <!-- JAVASCRIPT (sama seperti sebelumnya) -->
     <!-- ============================================================ -->
     <script>
         // ===== DESKRIPSI CPL =====
